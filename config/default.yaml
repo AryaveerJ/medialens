@@ -1,0 +1,33 @@
+# MediaLens Default Configuration
+
+global:
+  worker_count: 32
+  timeout: 10m
+  max_retries: 3
+  retry_backoff: 2s
+  rate_limit: 0  # 0 = unlimited
+
+mediainfo:
+  binary_path: ""  # Auto-detect if empty
+  timeout: 5s
+  output_format: "JSON"
+
+modules:
+  caption_analyzer:
+    enabled: true
+    worker_count: 16
+    options:
+      detect_cea608: true
+      detect_cea708: true
+
+output:
+  format: "json"  # json, yaml, summary
+  path: "./reports"
+  filename_template: "{{.timestamp}}_{{.input_hash}}_analysis.json"
+  pretty_print: true
+  include_segment_details: true
+
+logging:
+  level: "info"  # debug, info, warn, error
+  format: "json"  # text, json
+  output: "stdout"  # stdout, stderr, file path
